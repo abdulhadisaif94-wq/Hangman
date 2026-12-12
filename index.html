@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My first page</title>
+    <style>
+      body {
+        background-color: #6493d5;
+        font-family: Arial, sans-serif;
+      }
+
+      h1 {
+        color: black;
+      }
+
+      table {
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+
+      th, td {
+        border: 1px solid #1e293b;
+        padding: 10px;
+        text-align: left;
+      }
+
+    </style>
+  </head>
+  <body>
+    <h1>Famous Artificial intelligence Models<br></h1>
+    <table>
+      <tr>
+        <th>AI Models</th>
+        <th>Creators</th>
+      </tr>
+      <tr>
+        <td>Claude</td>
+        <td>Created by <a href="https://www.anthropic.com/" target="_blank">Anthropic</a></td>
+      </tr>
+      <tr>
+        <td>ChatGPT</td>
+        <td>Created by <a href="https://openai.com/" target="_blank">OpenAI</a></td>
+      </tr>
+    </table>
+
+    <form>
+      <label for = "ai-model"> Preferred AI model :</label>
+      <input type = "text" id = "ai-model" placeholder = "Your preferred AI model">
+      <button type = "submit">Enter</button>
+    </form>
+
+    <form>
+      <label for = "AI-model">Choose a Model</label>
+      <select id = "AI-model" name = "AI-model">
+        <option value = "claude">Claude</option>
+        <option value = "chatgpt">ChatGPT</option>
+        <option value = "gemini">Gemini</option>
+      </select>
+      <button type = "submit">Enter</button>
+    </form>
+
+  </body>
+</html>
+

@@ -1,0 +1,28 @@
+
+fruits = [
+    "apple",
+    "banana",
+    "orange",
+    "mango",
+    "grape",
+    "watermelon",
+    "pineapple",
+    "strawberry",
+    "blueberry",
+    "raspberry",
+    "peach",
+    "pear",
+    "cherry",
+    "kiwi",
+    "papaya",
+    "guava",
+    "pomegranate",
+    "apricot",
+    "coconut",
+    "lemon",
+    "lime",
+    "plum",
+    "fig",
+    "dragonfruit",
+    "lychee"
+]

@@ -12,17 +12,24 @@ class WordIn (BaseModel):
 class WordOut (BaseModel):
     guessed_word   : str
     display_word   : list [str]
-    hint_count     : int
 
     @classmethod
     def genattributes (cls) :
-        return cls (guessed_word = input("enter guessed letter"), display_word = "-"* len(reference_hint), hint_count = len(reference_hint)/2)
+        return cls (display_word = list("-"* len(reference.secret_word)))
 
 
 class Hangman:
-    def __init__(self):
-        attempts    : int
-        game_status : bool
+    attempts    : int
+    game_status : bool
 
-reference_hint = WordIn.generate()
+    @classmethod
+    def game_progression (cls) :
+        attempts    = int (len(reference.secret_word)*3)
+        if secret_word == guesses_word:
+            game_status = False
+        else:
+            game_status = True
+        return cls (attempts, game_status)
+
+reference = WordIn.generate()
 

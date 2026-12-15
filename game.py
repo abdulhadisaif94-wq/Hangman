@@ -68,7 +68,7 @@ class Hangman:
 
         guessed_letter = input ("Enter any letter").lower()
 
-        if not guessed_letter or len(guessed_letter)!= 1 or guessed_letter in self.output.guessed_word:
+        if not guessed_letter or len(guessed_letter)!= 1 or guessed_letter in self.output.guessed_word or not guessed_letter.isalpha():
             print ("Invalid input")
             return
 
@@ -96,6 +96,7 @@ class Hangman:
         else:
             pass
 
-
+# --------------------------------------------- GAME IMPLEMENTATION ------------------------------------------------
 game = Hangman()
-
+while game.game_status == True:
+    game.add_letter()

@@ -54,13 +54,18 @@ class WordOut (BaseModel):
 
 class Hangman:
     def __init__(self):
-        self.word        : str  = WordIn.generate()
-        self.attempts    : int  = len(self.word.secret_word)*3
-        self.hint        : int  = int(len(self.word.secret_word)//2)  
-        self.game_status : bool = True  
-        self.output             = WordOut.genattributes(self.word)
+        self.word        : WordIn  = WordIn.generate()
+        self.attempts    : int     = len(self.word.secret_word)*3
+        self.hint        : int     = int(len(self.word.secret_word)//2)  
+        self.game_status : bool    = True  
+        self.output                = WordOut.genattributes(self.word)
 
     def add_letter(self):
+
+        if self.game_status == False:
+            print ("Game is over!")
+            return
+
         guessed_letter = input ("Enter any letter").lower()
 
         if not guessed_letter or len(guessed_letter)!= 1 or guessed_letter in self.output.guessed_word:
@@ -76,6 +81,7 @@ class Hangman:
         else:
             self.attempts -= 1
 
+        print (f"Attempts left : {self.attempts}")
         print ("Word","".join(self.output.display_word))
         print ("Guessed so far",",".join(self.output.guessed_word) )
 
@@ -83,5 +89,13 @@ class Hangman:
             self.game_status = False
             print ("Congratulations you won!")
 
+        elif self.attempts == 0 :
+            self.game_status = False
+            print ("You lost!")
+
+        else:
+            pass
+
+
 game = Hangman()
-game.add_letter()
+
